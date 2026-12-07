@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV Saarthi — Indian EV Policy &amp; PM E-DRIVE Compliance Copilot</title>
+  <meta name="description" content="Calculate PM E-DRIVE subsidies, audit PMP/AIS-156/AIS-038/e-voucher compliance, compare Indian state EV policies, and consult an interactive policy copilot.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">⚡</div>
+      <div>
+        <span class="brand-title">EV Saarthi Copilot</span>
+        <span class="brand-sub">India EV Policy &amp; PM E-DRIVE Compliance Workbench</span>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Workspace views">
+      <button class="nav-tab active" type="button" data-view="estimator">Subsidy &amp; Eligibility</button>
+      <button class="nav-tab" type="button" data-view="audit">Compliance Audit</button>
+      <button class="nav-tab" type="button" data-view="copilot">Policy Copilot</button>
+      <button class="nav-tab" type="button" data-view="explorer">State &amp; Scheme Matrix</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div id="engine-status-pill" class="status-pill" role="status" aria-live="polite">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="engine-status-text">Built-in Policy Engine</span>
+      </div>
+      <button id="btn-theme-toggle" class="btn btn-ghost btn-icon" type="button" aria-label="Toggle color theme" title="Toggle theme">
+        <span id="theme-icon" aria-hidden="true">☀</span>
+      </button>
+      <button id="btn-ai-settings" class="btn btn-secondary" type="button" aria-haspopup="dialog">
+        AI Settings
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell">
+    <div class="disclaimer-banner" role="note">
+      <strong>Policy Reference Notice:</strong> Scheme figures reflect PM E-DRIVE (MHI, Oct 2024 – Mar 31, 2028) &amp; key State EV policy rules. Always verify active segment volume caps, live MHI portal notifications, and local RTO circulars before invoicing.
+    </div>
+
+    <!-- VIEW 1: SUBSIDY & ELIGIBILITY ESTIMATOR -->
+    <section id="view-estimator" class="view active" aria-labelledby="estimator-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Central + State Stack Calculator</span>
+          <h1 id="estimator-heading">PM E-DRIVE Subsidy &amp; Eligibility Simulator</h1>
+        </div>
+        <div class="head-actions">
+          <button id="btn-load-sample" class="btn btn-ghost" type="button">Load Sample e-2W</button>
+          <button id="btn-send-to-copilot" class="btn btn-secondary" type="button">Analyze in Copilot →</button>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <form id="estimator-form" class="card form-card" novalidate>
+          <h2>Vehicle &amp; Buyer Parameters</h2>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="calc-category">Vehicle Category</label>
+              <select id="calc-category">
+                <option value="e2w">Electric Two-Wheeler (e-2W)</option>
+                <option value="e3w_rickshaw">e-3W (e-Rickshaw / e-Cart)</option>
+                <option value="e3w_l5">e-3W (L5 Auto / Heavy Loader)</option>
+                <option value="etruck">Electric Truck (N2 / N3 GVW)</option>
+                <option value="ebus">Electric Bus (Capital Grant / STU)</option>
+                <option value="eambulance">Electric / Hybrid Ambulance</option>
+                <option value="e4w">Electric 4-Wheeler (Car / Taxi)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="calc-fy">Purchase / Claim Window</label>
+              <select id="calc-fy">
+                <option value="fy24_25">FY 2024–25 (Oct 2024 – Mar 2025)</option>
+                <option value="fy25_26">FY 2025–26 (Apr 2025 – Mar 2026)</option>
+                <option value="fy26_28" selected>FY 2026–28 (Apr 2026 – Mar 2028)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="calc-battery">Battery Capacity (kWh)</label>
+              <input id="calc-battery" type="number" min="0.5" max="1000" step="0.1" value="3.2">
+            </div>
+
+            <div class="field">
+              <label for="calc-price">Ex-Factory Price (₹)</label>
+              <input id="calc-price" type="number" min="10000" max="50000000" step="1000" value="132000">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="calc-state">Registration State / UT</label>
+              <select id="calc-state">
+                <option value="maharashtra">Maharashtra</option>
+                <option value="delhi">Delhi</option>
+                <option value="karnataka">Karnataka</option>
+                <option value="tamil_nadu">Tamil Nadu</option>
+                <option value="gujarat">Gujarat</option>
+                <option value="uttar_pradesh">Uttar Pradesh</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="calc-buyer">Buyer / Applicant Type</label>
+              <select id="calc-buyer">
+                <option value="individual">Individual (Aadhaar e-KYC)</option>
+                <option value="commercial">Commercial / Fleet Operator</option>
+                <option value="govt">Central / State Govt Dept or Agency</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="calc-warranty-years">OEM Battery Warranty (Years)</label>
+              <input id="calc-warranty-years" type="number" min="0" max="15" step="0.5" value="3">
+            </div>
+
+            <div class="field">
+              <label for="calc-warranty-km">OEM Warranty Mileage (km)</label>
+              <input id="calc-warranty-km" type="number" min="0" max="500000" step="1000" value="25000">
+            </div>
+          </div>
+
+          <div class="checkbox-stack">
+            <label class="check-row">
+              <input id="calc-pmp-cert" type="checkbox" checked>
+              <span>Valid PM E-DRIVE Eligibility Certificate (ARAI / iCAT / GARC / NATRAX) &amp; PMP Localization</span>
+            </label>
+            <label class="check-row">
+              <input id="calc-first-claim" type="checkbox" checked>
+              <span>First vehicle claim in this category for this Aadhaar + Mobile</span>
+            </label>
+            <label class="check-row">
+              <input id="calc-scrapping" type="checkbox">
+              <span>Valid MoRTH-authorized vehicle scrapping certificate (required for e-Trucks)</span>
+            </label>
+            <label class="check-row">
+              <input id="calc-local-mfg" type="checkbox">
+              <span>Manufactured &amp; sold within registration state (relevant for Uttar Pradesh conditional waiver)</span>
+            </label>
+          </div>
+        </form>
+
+        <div class="results-column">
+          <div class="card result-hero-card">
+            <div class="result-top">
+              <div>
+                <span class="muted-label">Estimated Central PM E-DRIVE Incentive</span>
+                <div id="res-central-amount" class="big-metric">₹5,000</div>
+              </div>
+              <span id="res-status-badge" class="verdict-badge eligible">Eligible</span>
+            </div>
+
+            <div class="breakdown-grid">
+              <div class="mini-stat">
+                <span>Subsidy Formula</span>
+                <strong id="res-formula">—</strong>
+              </div>
+              <div class="mini-stat">
+                <span>State Road Tax &amp; Reg.</span>
+                <strong id="res-state-tax">—</strong>
+              </div>
+              <div class="mini-stat">
+                <span>State Purchase Incentive</span>
+                <strong id="res-state-subsidy">—</strong>
+              </div>
+              <div class="mini-stat">
+                <span>Warranty Mandate</span>
+                <strong id="res-warranty-status">—</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Compliance Flags &amp; Advisory</h3>
+            <ul id="res-flags-list" class="flags-list"></ul>
+          </div>
+
+          <div class="card">
+            <h3>State Policy Summary (<span id="res-state-name">Maharashtra</span>)</h3>
+            <p id="res-state-summary" class="body-copy"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: COMPLIANCE AUDIT -->
+    <section id="view-audit" class="view" aria-labelledby="audit-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">OEM, Battery &amp; Dealership Readiness</span>
+          <h1 id="audit-heading">PM E-DRIVE Compliance Audit Checklist</h1>
+        </div>
+        <div class="head-actions">
+          <button id="btn-export-audit-md" class="btn btn-secondary" type="button">Export Audit Memo (.md)</button>
+          <button id="btn-export-audit-json" class="btn btn-secondary" type="button">Export JSON</button>
+          <button id="btn-reset-audit" class="btn btn-ghost" type="button">Reset Checklist</button>
+        </div>
+      </div>
+
+      <div class="audit-summary card">
+        <div class="audit-score-wrap">
+          <div class="score-circle">
+            <span id="audit-score-val">0%</span>
+          </div>
+          <div>
+            <h2 id="audit-readiness-label">Audit Pending</h2>
+            <p id="audit-readiness-sub" class="muted-text">Check off verified controls across PMP localization, AIS battery safety, testing certification, and e-Voucher KYC.</p>
+          </div>
+        </div>
+        <div id="audit-blocker-pill" class="verdict-badge warn">Critical Controls Remaining</div>
+      </div>
+
+      <div id="audit-groups" class="audit-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: AI POLICY COPILOT -->
+    <section id="view-copilot" class="view" aria-labelledby="copilot-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Grounded Regulatory Assistant</span>
+          <h1 id="copilot-heading">PM E-DRIVE &amp; State EV Policy Copilot</h1>
+        </div>
+        <div class="head-actions">
+          <button id="btn-clear-chat" class="btn btn-ghost" type="button">Clear Conversation</button>
+        </div>
+      </div>
+
+      <div class="copilot-layout">
+        <div class="card copilot-main">
+          <div id="copilot-feed" class="copilot-feed" role="log" aria-live="polite" aria-label="Copilot conversation"></div>
+
+          <div class="prompt-chips" aria-label="Suggested questions">
+            <button type="button" class="chip-btn" data-prompt="Evaluate my current vehicle configuration for PM E-DRIVE and state policy compliance.">Audit my current vehicle config</button>
+            <button type="button" class="chip-btn" data-prompt="Walk me through the dealership Aadhaar e-KYC and digital e-Voucher workflow step by step.">Dealer e-Voucher &amp; Aadhaar flow</button>
+            <button type="button" class="chip-btn" data-prompt="Compare AIS-156 vs AIS-038 Rev. 2 battery safety requirements and OEM warranty mandates.">AIS-156 vs AIS-038 &amp; Warranty</button>
+            <button type="button" class="chip-btn" data-prompt="Compare Maharashtra, Delhi, Karnataka, Tamil Nadu, Gujarat, and Uttar Pradesh EV incentives.">Compare 6 State EV Policies</button>
+          </div>
+
+          <form id="copilot-form" class="copilot-composer">
+            <label for="copilot-input" class="sr-only">Ask an EV policy or PM E-DRIVE compliance question</label>
+            <textarea id="copilot-input" rows="3" placeholder="Ask about PM E-DRIVE caps, L5 closure, e-truck scrapping rules, PMP localization, AIS-156/038, or state RTO taxes (Ctrl+Enter to send)..." required></textarea>
+            <div class="composer-bar">
+              <label class="inline-check">
+                <input id="copilot-attach-context" type="checkbox" checked>
+                <span>Include active calculator &amp; audit state</span>
+              </label>
+              <button id="btn-copilot-send" class="btn btn-primary" type="submit">Ask Copilot</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="card copilot-context-panel" aria-label="Active workspace context">
+          <h3>Active Context Snapshot</h3>
+          <p class="muted-text">Automatically shared with the copilot when enabled.</p>
+          <div id="context-snapshot" class="snapshot-box"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 4: STATE & SCHEME EXPLORER -->
+    <section id="view-explorer" class="view" aria-labelledby="explorer-heading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Verified Policy Reference</span>
+          <h1 id="explorer-heading">PM E-DRIVE Outlays &amp; State Policy Matrix</h1>
+        </div>
+        <div class="search-wrap">
+          <label for="explorer-search" class="sr-only">Filter policies and categories</label>
+          <input id="explorer-search" type="search" placeholder="Filter by state, vehicle, AIS standard, or rule...">
+        </div>
+      </div>
+
+      <div class="kpi-strip" id="scheme-kpis"></div>
+
+      <div class="card table-card">
+        <h2>PM E-DRIVE Category Matrix</h2>
+        <div class="table-scroll">
+          <table class="policy-table" id="central-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Outlay / Scope</th>
+                <th>Incentive Formula &amp; Cap</th>
+                <th>Mandatory Warranty &amp; Standards</th>
+                <th>Status &amp; Prerequisites</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <h2>State EV Policy Comparison</h2>
+        <div class="table-scroll">
+          <table class="policy-table" id="state-table">
+            <thead>
+              <tr>
+                <th>State / UT</th>
+                <th>Policy Horizon</th>
+                <th>Road Tax &amp; Registration</th>
+                <th>State Purchase / Scrappage Subsidies</th>
+                <th>Infrastructure &amp; Special Rules</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AI SETTINGS DIALOG -->
+  <dialog id="dialog-ai" class="modal-dialog" aria-labelledby="ai-dialog-title">
+    <form method="dialog" id="ai-settings-form" class="modal-card">
+      <div class="modal-header">
+        <h2 id="ai-dialog-title">Copilot AI Engine Settings</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="btn-close-ai" aria-label="Close settings">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text">
+          Use the <strong>Built-in Policy Engine</strong> for zero-key deterministic guidance, or connect <strong>Google Gemini</strong> / <strong>OpenAI-compatible</strong> (OpenAI, Ollama, Groq) for open-ended compliance drafting. API keys stay only in your browser's <code>localStorage</code>.
+        </p>
+        <div class="field">
+          <label for="ai-provider">Engine Mode</label>
+          <select id="ai-provider">
+            <option value="local">Built-in Deterministic Policy Engine (Offline, Free)</option>
+            <option value="gemini">Google Gemini API (BYOK)</option>
+            <option value="openai">OpenAI / OpenAI-Compatible (BYOK or Ollama)</option>
+          </select>
+        </div>
+
+        <div id="ai-gemini-box" class="hidden">
+          <div class="field">
+            <label for="ai-gemini-key">Gemini API Key</label>
+            <input id="ai-gemini-key" type="password" placeholder="AIza..." autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="ai-gemini-model">Model</label>
+            <input id="ai-gemini-model" type="text" value="gemini-2.5-flash">
+          </div>
+        </div>
+
+        <div id="ai-openai-box" class="hidden">
+          <div class="field">
+            <label for="ai-openai-url">Base URL</label>
+            <input id="ai-openai-url" type="url" value="https://api.openai.com/v1">
+          </div>
+          <div class="field">
+            <label for="ai-openai-key">API Key (optional for local Ollama)</label>
+            <input id="ai-openai-key" type="password" placeholder="sk-..." autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="ai-openai-model">Model</label>
+            <input id="ai-openai-model" type="text" value="gpt-4o-mini">
+          </div>
+        </div>
+
+        <div id="ai-test-msg" class="test-msg" role="status" aria-live="polite"></div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-test-ai" class="btn btn-secondary" type="button">Test Connection</button>
+        <button id="btn-save-ai" class="btn btn-primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script defer src="js/policy-data.js"></script>
+  <script defer src="js/rules-engine.js"></script>
+  <script defer src="js/copilot-ai.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
